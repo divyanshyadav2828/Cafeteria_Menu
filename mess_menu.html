@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Mess - Weekly Menu</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #f97316; /* Orange-500 */
+            --secondary-color: #f59e0b; /* Amber-500 */
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            background-color: #fff7ed; /* Orange-50 */
+            color: #1e293b;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .glass-nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header Gradient */
+        .header-bg {
+            background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+            position: relative;
+        }
+
+        /* Meal Card */
+        .meal-card {
+            background: white;
+            border-radius: 1.5rem;
+            border: 1px solid #fed7aa;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(249, 115, 22, 0.15), 0 10px 10px -5px rgba(249, 115, 22, 0.1);
+            border-color: #f97316;
+        }
+
+        .meal-icon-wrapper {
+            background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+        }
+
+        /* Tab Navigation */
+        .day-tab {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .day-tab.active {
+            background-color: #f97316;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Timeline Connector */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #fed7aa;
+            z-index: 0;
+            transform: translateX(-50%);
+        }
+
+        /* Floating Food Elements (Decoration) */
+        .floating-food {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 glass-nav py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold brand-font text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-utensils text-orange-500"></i>
+                <span>SCHOOL<span class="text-orange-500">MESS</span></span>
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center font-medium text-gray-600">
+                <a href="index.html" class="hover:text-orange-500 transition">Home</a>
+                <a href="announcements.html" class="hover:text-orange-500 transition">News</a>
+                <a href="#menu-section" class="text-orange-600 font-bold">Today's Menu</a>
+                <a href="#feedback" class="bg-orange-500 text-white px-5 py-2 rounded-full hover:bg-orange-600 transition shadow-lg flex items-center gap-2">
+                    <i class="fa-regular fa-thumbs-up text-xs"></i> Feedback
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-800 focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100">
+            <div class="flex flex-col p-6 space-y-4 text-center">
+                <a href="index.html" class="text-gray-600">Home</a>
+                <a href="#menu-section" class="text-orange-600 font-bold">Menu</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="header-bg pt-32 pb-24 text-white relative overflow-hidden">
+        <!-- Background Decorations -->
+        <i class="fa-solid fa-burger text-9xl floating-food top-10 left-10"></i>
+        <i class="fa-solid fa-pizza-slice text-9xl floating-food bottom-10 right-10" style="animation-delay: 1s;"></i>
+        <i class="fa-solid fa-carrot text-8xl floating-food top-20 right-1/4" style="animation-delay: 2s;"></i>
+
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div data-aos="fade-down">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-sm font-semibold tracking-wider mb-6">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> KITCHEN OPEN
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">Fuel For Body & Mind</h1>
+                <p class="text-xl text-orange-100 max-w-2xl mx-auto font-light mb-8">
+                    Nutritious, delicious, and diverse meals prepared daily. Check what's cooking this week.
+                </p>
+
+                <!-- Countdown Timer Card -->
+                <div class="inline-block bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-xl transform hover:scale-105 transition duration-300">
+                    <p class="text-orange-200 text-sm uppercase tracking-widest mb-1">Service Status</p>
+                    <h3 class="text-3xl font-bold flex items-center justify-center gap-3 flex-wrap">
+                        <span id="next-service-display" class="flex items-center gap-2"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</span>
+                        <span id="timer-label" class="text-xl font-normal opacity-75 mx-2">starts in</span>
+                        <span id="countdown" class="font-mono bg-black/20 px-3 py-1 rounded-lg">--:--:--</span>
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <main class="container mx-auto px-6 py-12 relative" id="menu-section">
+        
+        <!-- Day Tabs -->
+        <div class="flex justify-center mb-16 overflow-x-auto pb-4 hide-scrollbar" data-aos="fade-up">
+            <div class="flex bg-white p-2 rounded-full shadow-lg border border-gray-100">
+                <button onclick="switchDay('monday')" class="day-tab active px-6 py-2 rounded-full text-sm font-bold text-gray-500" id="tab-monday">Monday</button>
+                <button onclick="switchDay('tuesday')" class="day-tab px-6 py-2 rounded-full text-sm font-bold text-gray-500" id="tab-tuesday">Tuesday</button>
+                <button onclick="switchDay('wednesday')" class="day-tab px-6 py-2 rounded-full text-sm font-bold text-gray-500" id="tab-wednesday">Wednesday</button>
+                <button onclick="switchDay('thursday')" class="day-tab px-6 py-2 rounded-full text-sm font-bold text-gray-500" id="tab-thursday">Thursday</button>
+                <button onclick="switchDay('friday')" class="day-tab px-6 py-2 rounded-full text-sm font-bold text-gray-500" id="tab-friday">Friday</button>
+                <button onclick="switchDay('saturday')" class="day-tab px-6 py-2 rounded-full text-sm font-bold text-gray-500" id="tab-saturday">Saturday</button>
+                <button onclick="switchDay('sunday')" class="day-tab px-6 py-2 rounded-full text-sm font-bold text-gray-500" id="tab-sunday">Sunday</button>
+            </div>
+        </div>
+
+        <!-- Menu Content Container -->
+        <div id="menu-container" class="relative max-w-4xl mx-auto">
+            <!-- Central Line (Decoration) -->
+            <div class="timeline-line hidden md:block"></div>
+
+            <!-- Content injected via JS -->
+            <div id="dynamic-content"></div>
+
+        </div>
+
+        <!-- Dietary Info -->
+        <div class="mt-20 grid md:grid-cols-3 gap-6 max-w-5xl mx-auto" data-aos="fade-up">
+            <div class="bg-green-50 p-6 rounded-xl border border-green-100 flex items-center gap-4">
+                <i class="fa-solid fa-leaf text-2xl text-green-500"></i>
+                <div>
+                    <h4 class="font-bold text-green-800">100% Veg Options</h4>
+                    <p class="text-sm text-green-600">Available at every meal.</p>
+                </div>
+            </div>
+            <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 flex items-center gap-4">
+                <i class="fa-solid fa-circle-check text-2xl text-blue-500"></i>
+                <div>
+                    <h4 class="font-bold text-blue-800">Quality Checked</h4>
+                    <p class="text-sm text-blue-600">Hygiene standards maintained.</p>
+                </div>
+            </div>
+            <div class="bg-yellow-50 p-6 rounded-xl border border-yellow-100 flex items-center gap-4">
+                <i class="fa-solid fa-wheat-awn text-2xl text-yellow-600"></i>
+                <div>
+                    <h4 class="font-bold text-yellow-800">Nutritionally Balanced</h4>
+                    <p class="text-sm text-yellow-600">Curated by dieticians.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold text-white brand-font mb-2">SCHOOL<span class="text-orange-500">MESS</span></h3>
+            <p class="text-sm text-gray-500 mb-6">Healthy Eating for Healthy Learning.</p>
+            <div class="text-xs text-gray-600">
+                <p>Mess Timings Subject to Change during Exams/Holidays.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 600,
+            easing: 'ease-out-cubic',
+        });
+
+        // Navbar Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+         // Mobile Menu Toggle
+         const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+
+        // --- Menu Data Object ---
+        const menuData = {
+            monday: [
+                { type: "Morning Meal", time: "07:30 AM - 08:30 AM", icon: "fa-mug-hot", title: "Power Breakfast", items: "Idli Sambar, Coconut Chutney, Boiled Eggs, Fresh Juice, Milk/Tea", color: "orange" },
+                { type: "Morning Snack", time: "10:30 AM - 11:00 AM", icon: "fa-cookie-bite", title: "Mid-Day Refuel", items: "Fruit Salad, Biscuits, Herbal Tea", color: "yellow" },
+                { type: "Lunch", time: "01:00 PM - 02:00 PM", icon: "fa-bowl-food", title: "Full Meal", items: "Rice, Dal Fry, Mixed Veg Curry, Curd, Chapati, Salad, Papad", color: "red" },
+                { type: "Evening Snack", time: "04:30 PM - 05:30 PM", icon: "fa-glass-water", title: "Tea Time", items: "Samosa or Veg Puff, Tea/Coffee/Milk", color: "orange" },
+                { type: "Dinner", time: "07:30 PM - 08:30 PM", icon: "fa-moon", title: "Light Dinner", items: "Jeera Rice, Rajma Masala, Aloo Gobi, Roti, Fruit Custard", color: "indigo" }
+            ],
+            tuesday: [
+                { type: "Morning Meal", time: "07:30 AM - 08:30 AM", icon: "fa-mug-hot", title: "Power Breakfast", items: "Puri Bhaji, Scrambled Eggs, Banana, Milk/Coffee", color: "orange" },
+                { type: "Morning Snack", time: "10:30 AM - 11:00 AM", icon: "fa-cookie-bite", title: "Mid-Day Refuel", items: "Sprouts Salad, Lemonade", color: "yellow" },
+                { type: "Lunch", time: "01:00 PM - 02:00 PM", icon: "fa-bowl-food", title: "Full Meal", items: "Lemon Rice, Sambar, Aviyal, Curd, Pickle, Payasam", color: "red" },
+                { type: "Evening Snack", time: "04:30 PM - 05:30 PM", icon: "fa-glass-water", title: "Tea Time", items: "Bread Pakora, Tea/Coffee", color: "orange" },
+                { type: "Dinner", time: "07:30 PM - 08:30 PM", icon: "fa-moon", title: "Light Dinner", items: "Chapati, Paneer Butter Masala, Dal Tadka, Rice, Ice Cream", color: "indigo" }
+            ],
+            wednesday: [
+                 { type: "Morning Meal", time: "07:30 AM - 08:30 AM", icon: "fa-mug-hot", title: "Power Breakfast", items: "Aloo Paratha, Curd, Omelette, Milk/Tea", color: "orange" },
+                { type: "Morning Snack", time: "10:30 AM - 11:00 AM", icon: "fa-cookie-bite", title: "Mid-Day Refuel", items: "Seasonal Fruit, Buttermilk", color: "yellow" },
+                { type: "Lunch", time: "01:00 PM - 02:00 PM", icon: "fa-bowl-food", title: "Full Meal", items: "Veg Biryani, Raita, Salan, Roasted Papad", color: "red" },
+                { type: "Evening Snack", time: "04:30 PM - 05:30 PM", icon: "fa-glass-water", title: "Tea Time", items: "Sandwich, Tea/Coffee", color: "orange" },
+                { type: "Dinner", time: "07:30 PM - 08:30 PM", icon: "fa-moon", title: "Light Dinner", items: "Rice, Rasam, Cabbage Poriyal, Egg Curry/Paneer Curry", color: "indigo" }
+            ],
+            // ... (Other days would follow similar structure, defaulting to Monday for demo)
+        };
+
+        // --- Render Function ---
+        function renderMenu(day) {
+            const container = document.getElementById('dynamic-content');
+            const data = menuData[day] || menuData['monday']; // Fallback to Monday if day not found
+            
+            container.innerHTML = ''; // Clear existing
+
+            data.forEach((meal, index) => {
+                const isEven = index % 2 === 0;
+                
+                // Card HTML
+                const cardHtml = `
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-8 relative z-10 meal-card p-6" data-aos="${isEven ? 'fade-right' : 'fade-left'}">
+                        
+                        <!-- Time Badge (Mobile Only) -->
+                        <div class="md:hidden absolute top-4 right-4 bg-gray-100 text-xs font-bold px-2 py-1 rounded">
+                            ${meal.time}
+                        </div>
+
+                        <!-- Icon -->
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 meal-icon-wrapper text-2xl text-${meal.color}-500 shadow-inner">
+                                <i class="fa-solid ${meal.icon}"></i>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="flex-1 text-center md:text-left">
+                            <h4 class="text-gray-500 text-sm font-bold tracking-wider uppercase mb-1">${meal.type}</h4>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">${meal.title}</h3>
+                            <p class="text-gray-600 leading-relaxed">${meal.items}</p>
+                        </div>
+
+                        <!-- Time (Desktop) -->
+                        <div class="hidden md:flex flex-col items-end text-right border-l pl-6 border-gray-100 min-w-[150px]">
+                            <span class="text-xs text-gray-400 font-bold uppercase">Serving Time</span>
+                            <span class="text-lg font-bold text-${meal.color}-600">${meal.time}</span>
+                        </div>
+                    </div>
+                `;
+                
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        // --- Tab Switch Logic ---
+        function switchDay(day) {
+            // Update Tab UI
+            document.querySelectorAll('.day-tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(`tab-${day}`).classList.add('active');
+            
+            // Re-render content with animation reset
+            const container = document.getElementById('dynamic-content');
+            container.style.opacity = '0';
+            
+            setTimeout(() => {
+                renderMenu(day);
+                container.style.opacity = '1';
+                AOS.refresh(); // Refresh animations for new content
+            }, 300);
+        }
+
+        // --- Init ---
+        // Load Monday by default
+        renderMenu('monday');
+
+        // --- Real IST Countdown & Active Service Logic ---
+        // Service Schedule with Durations (in minutes)
+        const serviceSchedule = [
+            { name: "BREAKFAST", hour: 7, minute: 30, duration: 60, icon: "fa-mug-hot" },
+            { name: "MORNING SNACK", hour: 10, minute: 30, duration: 30, icon: "fa-cookie-bite" },
+            { name: "LUNCH", hour: 13, minute: 0, duration: 60, icon: "fa-bowl-rice" }, // 1:00 PM
+            { name: "EVENING SNACK", hour: 16, minute: 30, duration: 60, icon: "fa-glass-water" }, // 4:30 PM
+            { name: "DINNER", hour: 19, minute: 30, duration: 60, icon: "fa-moon" } // 7:30 PM
+        ];
+
+        function updateCountdown() {
+            // Get Current Time in IST
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const istOffset = 5.5 * 60 * 60 * 1000; // +5:30 offset
+            const istDate = new Date(utc + istOffset);
+
+            let activeMeal = null;
+            let nextMeal = null;
+            let targetTime = new Date(istDate);
+            
+            // Iterate through services
+            for (let meal of serviceSchedule) {
+                const startTime = new Date(istDate);
+                startTime.setHours(meal.hour, meal.minute, 0, 0);
+                
+                // End time based on duration
+                const endTime = new Date(startTime.getTime() + meal.duration * 60000);
+
+                // Check if Service is CURRENTLY ACTIVE
+                if (istDate >= startTime && istDate < endTime) {
+                    activeMeal = meal;
+                    break; 
+                }
+
+                // Check for NEXT Service
+                if (startTime > istDate && !nextMeal) {
+                    nextMeal = meal;
+                    targetTime = startTime;
+                }
+            }
+
+            // Logic for Display
+            if (activeMeal) {
+                // ACTIVE STATE
+                document.getElementById('next-service-display').innerHTML = 
+                    `<i class="fa-solid ${activeMeal.icon} fa-beat-fade text-orange-500"></i> ${activeMeal.name}`;
+                
+                document.getElementById('timer-label').innerText = "is currently";
+                
+                const countdownEl = document.getElementById('countdown');
+                countdownEl.innerText = "LIVE NOW";
+                countdownEl.className = "font-mono bg-green-500 text-white px-3 py-1 rounded-lg animate-pulse shadow-lg border border-green-400";
+            
+            } else {
+                // COUNTDOWN STATE
+                if (!nextMeal) {
+                    // No meals left today, target tomorrow's breakfast
+                    nextMeal = serviceSchedule[0];
+                    targetTime.setDate(targetTime.getDate() + 1);
+                    targetTime.setHours(nextMeal.hour, nextMeal.minute, 0, 0);
+                }
+
+                const diff = targetTime - istDate;
+
+                if (diff > 0) {
+                    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                    const m = Math.floor((diff / (1000 * 60)) % 60);
+                    const s = Math.floor((diff / 1000) % 60);
+
+                    const countdownEl = document.getElementById('countdown');
+                    countdownEl.innerText = 
+                        `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                    countdownEl.className = "font-mono bg-black/20 px-3 py-1 rounded-lg";
+
+                    document.getElementById('next-service-display').innerHTML = 
+                        `<i class="fa-solid ${nextMeal.icon}"></i> ${nextMeal.name}`;
+                    
+                    document.getElementById('timer-label').innerText = "starts in";
+                }
+            }
+        }
+
+        // Run immediately and then every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+    </script>
+</body>
+</html>
